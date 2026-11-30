@@ -1,6 +1,6 @@
 // Smoke test of the prerendered site in dist/ (run after `npm run build`).
 // Routes come from src/data/contenido.js; exits 1 on any failure.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contenido } from '../src/data/contenido.js';
@@ -86,9 +86,26 @@ if (!existsSync(sitemapFile)) {
   if (new Set(locs).size !== locs.length) fail('sitemap.xml: hay URLs repetidas');
 }
 
+// The studio's address must not be published as plain text anywhere in dist/
+// (it is assembled in the browser from the parts in contenido.js).
+const { usuario, dominio } = contenido.estudio.emailPartes;
+const email = `${usuario}@${dominio}`.toLowerCase();
+const walk = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+  );
+if (existsSync(dist)) {
+  for (const f of walk(dist)) {
+    if (!/\.(html|js|mjs|json|txt|xml|webmanifest|css|svg)$/i.test(f)) continue;
+    if (readFileSync(f, 'utf8').toLowerCase().includes(email)) {
+      fail(`${f.slice(dist.length + 1)}: contiene el mail del estudio en texto plano`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`smoke: ${errors.length} falla(s)`);
   for (const e of errors) console.error(`  ✗ ${e}`);
   process.exit(1);
 }
-console.log(`smoke: OK (${routes.length} páginas, sitemap exacto)`);
+console.log(`smoke: OK (${routes.length} páginas, sitemap exacto, sin mail en texto plano)`);

@@ -1,5 +1,6 @@
 import { FaCalculator, FaFileInvoiceDollar, FaUsers, FaBuilding, FaSearchDollar, FaArrowRight } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import EmailLink from './EmailLink';
 import { contenido } from '../data/contenido';
 import ScrollReveal from './ScrollReveal';
 
@@ -82,12 +83,11 @@ const Servicios = () => {
             <p className="text-[#4A5568] mb-6">
               Ofrecemos soluciones personalizadas para cada necesidad. Contactanos y charlamos sobre tu caso particular.
             </p>
-            <a
-              href={`mailto:${contenido.estudio.email}`}
+            <EmailLink
               className="inline-block bg-[#1B2A4A] hover:bg-[#2C3E65] text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105"
             >
               Consultanos
-            </a>
+            </EmailLink>
           </div>
         </ScrollReveal>
       </div>

@@ -175,7 +175,7 @@ Encadena, en este orden, y tiene que dar 0:
 
 1. `npm run lint`: ESLint (config flat: recomendadas de JS, `react` y `react-hooks`) sobre `src/`, con `--max-warnings 0`.
 2. `npm run build`: build con prerender (`vite-react-ssg`).
-3. `npm run smoke`: script de Node (`scripts/smoke.mjs`) que lee `dist/` y falla (código 1) si alguna página prerenderizada (la home y cada `/servicio/{id}` de `contenido.js`) no tiene HTML, tiene `<title>` o `meta description` vacíos o repetidos, un `canonical` distinto de `https://grandeyasociados.com.ar` + su ruta, un número de `<h1>` distinto de uno o JSON-LD no parseable; también si `dist/sitemap.xml` no lista exactamente esas rutas.
+3. `npm run smoke`: script de Node (`scripts/smoke.mjs`) que lee `dist/` y falla (código 1) si alguna página prerenderizada (la home y cada `/servicio/{id}` de `contenido.js`) no tiene HTML, tiene `<title>` o `meta description` vacíos o repetidos, un `canonical` distinto de `https://grandeyasociados.com.ar` + su ruta, un número de `<h1>` distinto de uno o JSON-LD no parseable; también si `dist/sitemap.xml` no lista exactamente esas rutas, o si la dirección de mail del estudio aparece en texto plano en cualquier archivo de texto de `dist/`.
 
 - **Pre-commit:** `husky` + `lint-staged` corren ESLint sobre los `.js`/`.jsx` en stage (no corren el build). `npm ci` instala el hook vía el script `prepare`.
 - **CI:** `.github/workflows/gate.yml` corre `npm ci` y `npm run gate` con Node 24 en cada `pull_request` y en cada `push` a `main`.
@@ -219,8 +219,8 @@ El sitio incluye integraciones con:
 - Formato: `https://wa.me/5411XXXXXXXX`
 
 ### Email
-- Links `mailto:` que abren el cliente de email
-- Subject pre-configurado para consultas de servicios
+- Links que abren el cliente de email con el subject pre-configurado para consultas de servicios
+- La dirección no está en texto plano en el HTML ni en el JS publicado: se guarda en partes (`estudio.emailPartes` en `src/data/contenido.js`) y `src/components/EmailLink.jsx` arma el `mailto:` al hacer click y muestra el texto recién en el navegador. Para mostrar o linkear el mail usar `EmailLink` (o `src/lib/email.js`); no escribir la dirección completa en el código
 
 ### Mapa
 - Google Maps embebido

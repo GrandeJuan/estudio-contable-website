@@ -1,4 +1,5 @@
 import { FaLinkedin } from 'react-icons/fa';
+import EmailLink from './EmailLink';
 import { contenido } from '../data/contenido';
 import ScrollReveal from './ScrollReveal';
 
@@ -83,12 +84,12 @@ const Equipo = () => {
             <p className="text-[#4A5568] text-lg">
               ¿Querés formar parte de nuestro equipo?
             </p>
-            <a
-              href={`mailto:${contenido.estudio.email}?subject=Consulta%20Laboral`}
+            <EmailLink
+              subject="Consulta Laboral"
               className="inline-block mt-2 text-[#1B2A4A] hover:text-[#D4A843] font-bold text-lg underline underline-offset-4 transition-colors"
             >
               Envianos tu CV
-            </a>
+            </EmailLink>
           </div>
         </ScrollReveal>
       </div>

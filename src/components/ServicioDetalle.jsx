@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaArrowRight, FaCheckCircle, FaChevronDown, FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaClock } from 'react-icons/fa';
 import { FaCalculator, FaFileInvoiceDollar, FaUsers, FaBuilding, FaSearchDollar } from 'react-icons/fa';
+import EmailLink from './EmailLink';
 import { contenido } from '../data/contenido';
 import ScrollReveal from './ScrollReveal';
 import PropTypes from 'prop-types';
@@ -271,9 +272,9 @@ const ServicioDetalle = ({ servicioId, onConsultar }) => {
                     </div>
                     <div className="flex items-center gap-3">
                       <FaEnvelope className="text-[#1B2A4A] flex-shrink-0" />
-                      <a href={`mailto:${contenido.estudio.email}`} className="text-[#4A5568] hover:text-[#1B2A4A] transition-colors">
-                        {contenido.estudio.email}
-                      </a>
+                      <EmailLink mostrar className="text-[#4A5568] hover:text-[#1B2A4A] transition-colors">
+                        Escribinos un email
+                      </EmailLink>
                     </div>
                     <div className="flex items-center gap-3">
                       <FaClock className="text-[#1B2A4A] flex-shrink-0" />

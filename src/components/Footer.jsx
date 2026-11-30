@@ -1,5 +1,6 @@
 import { FaLinkedin, FaWhatsapp, FaCalculator, FaFileInvoiceDollar, FaUsers, FaBuilding, FaSearchDollar, FaMapMarkerAlt, FaPhone, FaEnvelope, FaClock } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import EmailLink from './EmailLink';
 import { contenido } from '../data/contenido';
 
 const iconos = { FaCalculator, FaFileInvoiceDollar, FaUsers, FaBuilding, FaSearchDollar };
@@ -84,13 +85,13 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${contenido.estudio.email}`}
+                <EmailLink
+                  mostrar
+                  icono={<FaEnvelope className="text-[#1B2A4A]/50 flex-shrink-0 w-3.5 h-3.5" />}
                   className="flex items-center gap-2 hover:text-[#1B2A4A] transition-colors"
                 >
-                  <FaEnvelope className="text-[#1B2A4A]/50 flex-shrink-0 w-3.5 h-3.5" />
-                  {contenido.estudio.email}
-                </a>
+                  Escribinos un email
+                </EmailLink>
               </li>
               <li className="flex items-center gap-2">
                 <FaClock className="text-[#1B2A4A]/50 flex-shrink-0 w-3.5 h-3.5" />
