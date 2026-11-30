@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { FaTimes, FaWhatsapp, FaEnvelope, FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
+import { buildMailto } from '../lib/email';
 import { contenido } from '../data/contenido';
 import PropTypes from 'prop-types';
 
@@ -102,11 +103,9 @@ const ConsultaModal = ({ isOpen, onClose }) => {
   };
 
   const handleMailto = () => {
-    const subject = encodeURIComponent(`Consulta: ${formData.motivo || 'General'}`);
-    const body = encodeURIComponent(
-      `Nombre: ${formData.nombre}\nEmail: ${formData.email}\nTeléfono: ${formData.telefono || '-'}\nMotivo: ${formData.motivo}\n\n${formData.mensaje}`
-    );
-    window.open(`mailto:${contenido.estudio.email}?subject=${subject}&body=${body}`, '_blank');
+    const subject = `Consulta: ${formData.motivo || 'General'}`;
+    const body = `Nombre: ${formData.nombre}\nEmail: ${formData.email}\nTeléfono: ${formData.telefono || '-'}\nMotivo: ${formData.motivo}\n\n${formData.mensaje}`;
+    window.open(buildMailto({ subject, body }), '_blank');
   };
 
   const resetForm = () => {

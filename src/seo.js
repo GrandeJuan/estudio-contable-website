@@ -52,7 +52,6 @@ export const accountingServiceJsonLd = {
     'Estudio contable con más de 30 años de experiencia. Servicios de contabilidad, liquidación de impuestos, sueldos y asesoría fiscal para empresas y particulares en Buenos Aires.',
   url: SITE_URL,
   telephone: '+54-11-4384-8924',
-  email: contenido.estudio.email,
   image: OG_IMAGE,
   logo: LOGO_IMAGE,
   foundingDate: '1995',
@@ -120,7 +119,6 @@ export function servicioJsonLd(servicio) {
         name: NOMBRE,
         url: SITE_URL,
         telephone: '+54-11-4384-8924',
-        email: contenido.estudio.email,
       },
     },
     {

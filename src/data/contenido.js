@@ -8,7 +8,8 @@ export const contenido = {
     slogan: "Soluciones a tu medida",
     descripcionCorta: "Más de 30 años asesorando a empresas y particulares. Servicios de auditoría, impuestos, sociedades y liquidación de sueldos.",
     telefono: "+54 11 4384-8924",
-    email: "info@grandeyasoc.com.ar",
+    // Parts on purpose: the full address must not be published as plain text (see src/lib/email.js)
+    emailPartes: { usuario: "info", dominio: "grandeyasoc.com.ar" },
     direccion: "Av. Corrientes 1257, 3° F, Primer Cuerpo, CABA",
     horario: "Lunes a Viernes de 9:00 a 17:00 hs",
     googleMapsUrl: "https://maps.google.com/?q=Av.+Corrientes+1257+CABA",

@@ -40,6 +40,7 @@
 - [x] EmailJS integrado — modal de consultas envía emails realmente vía Gmail (`consultas.grandeyasoc@gmail.com`) a `info@grandeyasoc.com.ar`
 
 ---
+- [x] **Dependencias al día y mail fuera del texto plano (#9):** vite 8, `@vitejs/plugin-react` 6, React 19, `@vercel/analytics` 2, `@vercel/speed-insights` 2, `vite-react-ssg` 0.9.3. `npm audit --omit=dev`: 0 altas/críticas; quedan 3 moderadas de `react-router` 6 (el fix está en react-router 7, que `vite-react-ssg` no soporta: peer `react-router-dom ^6`). El mail ya no está en `contenido.js` ni en `dist/`: se guarda en partes (`estudio.emailPartes`) y `src/components/EmailLink.jsx` arma el `mailto:` al hacer click y muestra la dirección recién en el navegador. Se quitó `email` del JSON-LD. `npm run smoke` falla si la dirección aparece en cualquier archivo de `dist/`. Mayores no subidas: `react-router-dom` 7, `eslint`/`@eslint/js` 10.
 
 ## 📋 Pendiente
 - [ ] Diseñar logo y banner para el perfil de LinkedIn del estudio (`linkedin.com/company/grandeyasoc`)

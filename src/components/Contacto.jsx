@@ -1,4 +1,5 @@
 import { FaWhatsapp, FaEnvelope, FaPhone, FaMapMarkerAlt, FaClock, FaLinkedin } from 'react-icons/fa';
+import EmailLink from './EmailLink';
 import { contenido } from '../data/contenido';
 import ScrollReveal from './ScrollReveal';
 import PropTypes from 'prop-types';
@@ -64,12 +65,12 @@ const Contacto = ({ onConsultar }) => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-[#1B2A4A] text-lg mb-1">Email</h4>
-                    <a
-                      href={`mailto:${contenido.estudio.email}`}
+                    <EmailLink
+                      mostrar
                       className="text-[#4A5568] hover:text-[#1B2A4A] transition-colors"
                     >
-                      {contenido.estudio.email}
-                    </a>
+                      Escribinos un email
+                    </EmailLink>
                   </div>
                 </div>
 
