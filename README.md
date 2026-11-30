@@ -163,6 +163,28 @@ npm run build
 npm run preview
 ```
 
+## ✅ Gate (control de calidad)
+
+El mismo gate corre en la fábrica, en cada commit (pre-commit) y en cada PR (CI):
+
+```bash
+npm run gate
+```
+
+Encadena, en este orden, y tiene que dar 0:
+
+1. `npm run lint`: ESLint (config flat: recomendadas de JS, `react` y `react-hooks`) sobre `src/`, con `--max-warnings 0`.
+2. `npm run build`: build con prerender (`vite-react-ssg`).
+3. `npm run smoke`: script de Node (`scripts/smoke.mjs`) que lee `dist/` y falla (código 1) si alguna página prerenderizada (la home y cada `/servicio/{id}` de `contenido.js`) no tiene HTML, tiene `<title>` o `meta description` vacíos o repetidos, un `canonical` distinto de `https://grandeyasociados.com.ar` + su ruta, un número de `<h1>` distinto de uno o JSON-LD no parseable; también si `dist/sitemap.xml` no lista exactamente esas rutas.
+
+- **Pre-commit:** `husky` + `lint-staged` corren ESLint sobre los `.js`/`.jsx` en stage (no corren el build). `npm ci` instala el hook vía el script `prepare`.
+- **CI:** `.github/workflows/gate.yml` corre `npm ci` y `npm run gate` con Node 24 en cada `pull_request` y en cada `push` a `main`.
+
+**No aplican (y por eso no están en el gate):**
+
+- **Typecheck:** el proyecto es JavaScript sin TypeScript.
+- **Paridad de i18n (es/en/pt):** el sitio es solo en español por decisión del dueño (30/11/2026), así que no hay traducciones que comparar.
+
 ## 🌍 Deploy / Hosting
 
 ### Opciones Recomendadas (todas gratuitas):
