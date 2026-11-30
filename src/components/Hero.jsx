@@ -1,5 +1,6 @@
 import { Link } from 'react-scroll';
 import { contenido } from '../data/contenido';
+import PropTypes from 'prop-types';
 
 const Hero = ({ onConsultar }) => {
   return (
@@ -63,6 +64,10 @@ const Hero = ({ onConsultar }) => {
       </div>
     </section>
   );
+};
+
+Hero.propTypes = {
+  onConsultar: PropTypes.func.isRequired,
 };
 
 export default Hero;

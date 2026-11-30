@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 
 const ScrollReveal = ({ children, animation = 'fade-up', delay = 0, className = '' }) => {
   const ref = useRef(null);
@@ -27,6 +28,13 @@ const ScrollReveal = ({ children, animation = 'fade-up', delay = 0, className = 
       {children}
     </div>
   );
+};
+
+ScrollReveal.propTypes = {
+  children: PropTypes.node,
+  animation: PropTypes.string,
+  delay: PropTypes.number,
+  className: PropTypes.string,
 };
 
 export default ScrollReveal;

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { FaTimes, FaWhatsapp, FaEnvelope, FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
 import { contenido } from '../data/contenido';
+import PropTypes from 'prop-types';
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // CONFIGURACIÓN DE EMAILJS
@@ -323,6 +324,11 @@ const ConsultaModal = ({ isOpen, onClose }) => {
       </div>
     </div>
   );
+};
+
+ConsultaModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
 };
 
 export default ConsultaModal;
