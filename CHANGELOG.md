@@ -14,5 +14,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Changed
 
+- Dependencias al día: React 19, Vite 8, `@vitejs/plugin-react` 6, `@vercel/analytics` 2, `@vercel/speed-insights` 2, `vite-react-ssg` 0.9.3 y las menores/parches. `npm audit --omit=dev` ya no marca vulnerabilidades altas ni críticas, y el build ya no muestra el aviso de React sobre `fetchPriority`.
+- El mail del estudio ya no se publica en texto plano: `contenido.js` lo guarda en partes (`estudio.emailPartes`) y `EmailLink` (con `src/lib/email.js`) arma el `mailto:` al hacer click y completa el texto visible recién en el navegador. Aplica en Contacto, Footer, Servicios, detalle de servicio, Equipo y el modal de consulta; asunto y cuerpo no cambian.
+- `npm run smoke` también falla si la dirección del estudio aparece en cualquier archivo de texto de `dist/`.
+- Quedan 3 vulnerabilidades moderadas en `react-router` 6: el arreglo está solo en react-router 7, que `vite-react-ssg` no soporta (peer `react-router-dom ^6`). Tampoco se suben `eslint`/`@eslint/js` a 10, porque `eslint-plugin-react` 7.37.5 no los soporta.
 - Los componentes declaran `propTypes` (nueva dependencia `prop-types`, que exige la regla `react/prop-types`) y se quitó un import sin uso, para que el lint pase sin apagar reglas.
 - `CLAUDE.md` pide correr `npm run gate` antes de commitear, en lugar de `npm run build`.
+
+### Removed
+
+- El campo `email` del JSON-LD de la home (`src/seo.js`); teléfono, WhatsApp y dirección postal quedan como estaban.
