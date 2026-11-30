@@ -8,7 +8,7 @@ const getServerSnapshot = () => false;
 
 // Mail link that keeps the address out of the prerendered HTML: the mailto is
 // built on click, and the text (when `mostrar`) is filled in once in the browser.
-const EmailLink = ({ subject, mostrar = false, children, ...rest }) => {
+const EmailLink = ({ subject, mostrar = false, icono = null, children, ...rest }) => {
   const enNavegador = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
 
   const abrir = (e) => {
@@ -18,6 +18,7 @@ const EmailLink = ({ subject, mostrar = false, children, ...rest }) => {
 
   return (
     <a href="/#contacto" onClick={abrir} {...rest}>
+      {icono}
       {mostrar && enNavegador ? getEmail() : children}
     </a>
   );
@@ -26,6 +27,7 @@ const EmailLink = ({ subject, mostrar = false, children, ...rest }) => {
 EmailLink.propTypes = {
   subject: PropTypes.string,
   mostrar: PropTypes.bool,
+  icono: PropTypes.node,
   children: PropTypes.node,
 };
 

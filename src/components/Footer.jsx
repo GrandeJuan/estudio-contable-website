@@ -87,9 +87,9 @@ const Footer = () => {
               <li>
                 <EmailLink
                   mostrar
+                  icono={<FaEnvelope className="text-[#1B2A4A]/50 flex-shrink-0 w-3.5 h-3.5" />}
                   className="flex items-center gap-2 hover:text-[#1B2A4A] transition-colors"
                 >
-                  <FaEnvelope className="text-[#1B2A4A]/50 flex-shrink-0 w-3.5 h-3.5" />
                   Escribinos un email
                 </EmailLink>
               </li>
