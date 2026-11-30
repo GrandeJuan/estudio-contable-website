@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaArrowLeft, FaArrowRight, FaCheckCircle, FaChevronDown, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaClock } from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaCheckCircle, FaChevronDown, FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaClock } from 'react-icons/fa';
 import { FaCalculator, FaFileInvoiceDollar, FaUsers, FaBuilding, FaSearchDollar } from 'react-icons/fa';
 import { contenido } from '../data/contenido';
 import ScrollReveal from './ScrollReveal';
+import PropTypes from 'prop-types';
 
 // Navega a la home y hace scroll suave a la sección de servicios.
 const irAServicios = (navigate) => {
@@ -49,6 +50,13 @@ const FaqItem = ({ pregunta, respuesta, isOpen, onToggle }) => {
       </div>
     </div>
   );
+};
+
+FaqItem.propTypes = {
+  pregunta: PropTypes.string.isRequired,
+  respuesta: PropTypes.string.isRequired,
+  isOpen: PropTypes.bool.isRequired,
+  onToggle: PropTypes.func.isRequired,
 };
 
 const ServicioDetalle = ({ servicioId, onConsultar }) => {
@@ -280,6 +288,11 @@ const ServicioDetalle = ({ servicioId, onConsultar }) => {
       </div>
     </div>
   );
+};
+
+ServicioDetalle.propTypes = {
+  servicioId: PropTypes.string.isRequired,
+  onConsultar: PropTypes.func.isRequired,
 };
 
 export default ServicioDetalle;

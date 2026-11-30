@@ -1,5 +1,6 @@
 import { Head } from 'vite-react-ssg';
 import { OG_IMAGE } from '../seo';
+import PropTypes from 'prop-types';
 
 // Inyecta en el <head> del HTML prerenderizado (y en runtime) el título,
 // description, canonical, Open Graph, Twitter Card y JSON-LD de cada página.
@@ -36,6 +37,15 @@ const Seo = ({ title, description, canonical, ogTitle, ogDescription, jsonLd }) 
       ))}
     </Head>
   );
+};
+
+Seo.propTypes = {
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string.isRequired,
+  canonical: PropTypes.string.isRequired,
+  ogTitle: PropTypes.string,
+  ogDescription: PropTypes.string,
+  jsonLd: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
 };
 
 export default Seo;

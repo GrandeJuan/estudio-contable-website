@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 
 const CountUp = ({ end, suffix = '', duration = 2000 }) => {
   const [count, setCount] = useState(0);
@@ -43,6 +44,12 @@ const CountUp = ({ end, suffix = '', duration = 2000 }) => {
       {count}{suffix}
     </span>
   );
+};
+
+CountUp.propTypes = {
+  end: PropTypes.number.isRequired,
+  suffix: PropTypes.string,
+  duration: PropTypes.number,
 };
 
 export default CountUp;

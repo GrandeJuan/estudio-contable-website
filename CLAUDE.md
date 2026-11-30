@@ -118,7 +118,7 @@ Cada página (home + 5 servicios) es una **URL real prerenderizada** con meta y 
 - **Jerarquía**: H1 → H2 (secciones) → H3 (subtítulos)
 - **Alt tags**: todas las imágenes deben tener texto alternativo descriptivo
 - **Dominio canónico**: `https://grandeyasociados.com.ar/`
-- **Verificar siempre** antes de dar por hecho un cambio de SEO: `npm run build` + `npm run preview` y confirmar que cada `/servicio/{id}` sirve su `<title>` y contenido únicos.
+- **Verificar siempre** antes de dar por hecho un cambio de SEO: `npm run gate` (incluye el smoke de `dist/`) + `npm run preview` y confirmar que cada `/servicio/{id}` sirve su `<title>` y contenido únicos.
 
 ---
 
@@ -127,4 +127,4 @@ Cada página (home + 5 servicios) es una **URL real prerenderizada** con meta y 
 - ❌ No agregar backend o API routes (esto es solo frontend estático)
 - ❌ No migrar a Next.js (el portal de clientes futuro será Next.js, no este)
 - ❌ No agregar autenticación ni base de datos
-- ❌ No romper el build de Vite — siempre verificar con `npm run build` antes de commitear
+- ❌ No romper el gate — antes de commitear correr `npm run gate` (lint + build + smoke del prerender); tiene que dar 0

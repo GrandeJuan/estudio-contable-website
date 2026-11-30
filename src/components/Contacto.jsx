@@ -1,6 +1,7 @@
 import { FaWhatsapp, FaEnvelope, FaPhone, FaMapMarkerAlt, FaClock, FaLinkedin } from 'react-icons/fa';
 import { contenido } from '../data/contenido';
 import ScrollReveal from './ScrollReveal';
+import PropTypes from 'prop-types';
 
 const Contacto = ({ onConsultar }) => {
   return (
@@ -145,6 +146,10 @@ const Contacto = ({ onConsultar }) => {
       </div>
     </section>
   );
+};
+
+Contacto.propTypes = {
+  onConsultar: PropTypes.func.isRequired,
 };
 
 export default Contacto;
